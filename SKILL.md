@@ -7,7 +7,7 @@ description: >
   Automatically activates when user asks for image generation, AI art,
   photo processing, or visual asset creation.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   neuraldeep:
     emoji: "🖼️"
     base_url: "https://api.neuraldeep.ru/v1/images"
@@ -66,7 +66,7 @@ https://api.neuraldeep.ru/v1/images
 ### Submit, poll, and save
 ```bash
 printf '%s\n' '{"prompt":"an astronaut cat in neon","options":{"aspect_ratio":"1:1"}}' > request.json
-python3 scripts/client.py run generate --payload request.json --state image-state.json --output out.png
+python3 scripts/client.sh run generate --payload request.json --state image-state.json --output out.png
 ```
 
 **Params:**
@@ -85,7 +85,7 @@ python3 scripts/client.py run generate --payload request.json --state image-stat
 ### Poll status
 ```bash
 # Resume the same provider job only after a timeout or transient polling error.
-python3 scripts/client.py resume --state image-state.json --output out.png --timeout 300
+python3 scripts/client.sh resume --state image-state.json --output out.png --timeout 300
 ```
 
 **Response:**
@@ -107,7 +107,7 @@ Returns the PNG image as raw binary.
 ## 2. Upscale ×4
 
 ```bash
-python3 scripts/client.py run upscale --file photo.jpg --state upscale-state.json --output photo-upscaled.png
+python3 scripts/client.sh run upscale --file photo.jpg --state upscale-state.json --output photo-upscaled.png
 ```
 
 Submit as **multipart/form-data** with `image=@<filename>`.
@@ -117,7 +117,7 @@ Submit as **multipart/form-data** with `image=@<filename>`.
 ## 3. Background Removal
 
 ```bash
-python3 scripts/client.py run background/remove --file portrait.png --state background-state.json --output transparent.png
+python3 scripts/client.sh run background/remove --file portrait.png --state background-state.json --output transparent.png
 ```
 
 ---
@@ -125,7 +125,7 @@ python3 scripts/client.py run background/remove --file portrait.png --state back
 ## 4. Image Enhancement
 
 ```bash
-python3 scripts/client.py run enhance --file photo.jpg --state enhance-state.json --output enhanced.png
+python3 scripts/client.sh run enhance --file photo.jpg --state enhance-state.json --output enhanced.png
 ```
 
 All processing examples use the documented multipart `image` field. Each POST returns a task ID, not image bytes; the helper polls and then downloads the binary result.
@@ -135,7 +135,7 @@ All processing examples use the documented multipart `image` field. Each POST re
 ## 5. Avatar Generation
 
 ```bash
-python3 scripts/client.py run avatar --file selfie.jpg --state avatar-state.json --output avatar.png
+python3 scripts/client.sh run avatar --file selfie.jpg --state avatar-state.json --output avatar.png
 ```
 
 ---
@@ -143,7 +143,7 @@ python3 scripts/client.py run avatar --file selfie.jpg --state avatar-state.json
 ## 6. Quota Check
 
 ```bash
-python3 scripts/client.py check generate
+python3 scripts/client.sh check generate
 ```
 
 Verified quota structure: top-level `tier`, with `img.day.remaining` and
@@ -159,7 +159,7 @@ from pathlib import Path
 import subprocess
 Path("request.json").write_text(json.dumps({"prompt": "an astronaut cat in neon",
                                          "options": {"aspect_ratio": "1:1"}}))
-subprocess.run(["python3", "scripts/client.py", "run", "generate", "--payload", "request.json",
+subprocess.run(["python3", "scripts/client.sh", "run", "generate", "--payload", "request.json",
                 "--state", "python-image-state.json", "--output", "out.png"], check=True)
 # out.png exists as a new artifact only after successful polling and download.
 ```
@@ -202,7 +202,7 @@ The estimate uses the public price list and the same units as the quota; the
 provider may round or count differently, so it is an estimate, not an invoice.
 
 ```bash
-python3 scripts/client.py check generate
+python3 scripts/client.sh check generate
 ```
 
 ## Error handling
