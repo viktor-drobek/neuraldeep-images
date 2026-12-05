@@ -27,7 +27,7 @@ npx skillsbd add https://github.com/viktor-drobek/neuraldeep-images --skill neur
   ```bash
   echo 'NEURALDEEP_IMAGES_API_KEY=sk-...' >> ~/.coddy/.env
   ```
-- Python 3.10+ (standard library only).
+- POSIX shell, curl and jq (no Python runtime).
 - Get a key at <https://neuraldeep.ru> (Hub).
 
 ## Usage
@@ -41,7 +41,7 @@ See [STARTER_RELAY.md](./STARTER_RELAY.md) for guarded commands, private job
 state, timeout recovery, and the optional artifact-based Relay envelope.
 The helper checks live service quota rather than hard-coding daily limits.
 
-Run offline tests: `python3 -B -m unittest discover -s tests`.
+Run offline tests: `tests/test_client.sh`.
 
 AI coding agents (Codex, Coddy and others) working on this repository should read
 [AGENTS.md](./AGENTS.md) first.
