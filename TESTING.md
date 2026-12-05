@@ -4,7 +4,7 @@ No billed endpoint was called during development or verification. Publication is
 
 ## Red/green sequence
 
-1. Added `tests/test_client.py` before `scripts/client.py` existed. Running
+1. Added `tests/test_client.py` before `scripts/client.sh` existed. Running
    `python3 -B -m unittest discover -s tests` failed with a missing-helper
    `FileNotFoundError` in each of the four service repositories.
 2. Implemented the helper. The original nine safety tests passed in each repo.
@@ -71,7 +71,7 @@ normally and with `LC_ALL=C PYTHONUTF8=0`.
 - `python3 -B -m unittest discover -s tests`: **41 tests passed** in this repo
   (22 original plus 19 added below). The original 22-test shared suite passed in
   all four service repos (88 total); the notes below say what was ported since.
-- `python3 -B scripts/client.py --help`: passed, with no network call.
+- `scripts/client.sh --help`: passed, with no network call.
 - `git diff --check`: passed.
 - Fenced Python examples parsed with `ast.parse`; Bash examples passed `bash -n`.
 - Live **read-only** CLI preflights returned `ready` for Search, OCR, and Images.
@@ -101,7 +101,7 @@ the local filename, image submission routing, and SKILL.md polling defaults
 matching the helper. A 429 with `Retry-After` was added to the no-retry test.
 
 Each new test was checked by temporarily breaking the guarded behavior in
-`scripts/client.py` (following redirects, allowing any host, widening resumable
+`scripts/client.sh` (following redirects, allowing any host, widening resumable
 states, sending the local filename, mislabeling timeouts, changing the poll
 interval); the matching test failed every time, and the helper was restored.
 
@@ -133,7 +133,7 @@ suite is now **34 tests**.
 Ported from neuraldeep-ocr: polling defaults now come from `POLL_INTERVAL = 2`
 and `DEFAULT_TIMEOUT = 120` (used by `poll()` and `--timeout`, which gained help
 text). `test_polling_defaults_come_from_shared_constants` failed first.
-`scripts/client.py` is now identical across all four repos except `SERVICE`;
+`scripts/client.sh` is now identical across all four repos except `SERVICE`;
 the suite is now **35 tests**.
 
 ## UTF-8 file reads
@@ -148,7 +148,7 @@ with `LC_ALL=C PYTHONUTF8=0`, with no `EncodingWarning` under
 
 ## Synchronous resume guard
 
-Ported from neuraldeep-search (ac7260d) to keep `scripts/client.py` identical
+Ported from neuraldeep-search (ac7260d) to keep `scripts/client.sh` identical
 across repos apart from `SERVICE`. For Search, `resume` of a hand-edited state
 (status `submitted`, `timed_out` or `poll_error`) crashed with an uncaught
 `UnboundLocalError`; a `SYNCHRONOUS` service set now blocks it up front. Images
@@ -160,7 +160,7 @@ with `LC_ALL=C PYTHONUTF8=0`, with no `EncodingWarning` under
 
 ## whisper-1 service blocked
 
-Ported from neuraldeep-whisper-1 (36d8bc4) so `scripts/client.py` stays identical
+Ported from neuraldeep-whisper-1 (36d8bc4) so `scripts/client.sh` stays identical
 across repos apart from `SERVICE`: the helper now knows a synchronous `whisper`
 service (operation `transcribe`, public price ID `whisper-1`). whisper-1 is billed
 per minute and has no verified remaining-quota endpoint, so `guard()` and
@@ -500,7 +500,7 @@ The full source suite passed on Python 3.14.4 in normal, C-locale and encoding-w
 python3 -B -m unittest discover -s tests
 LC_ALL=C PYTHONUTF8=0 python3 -B -m unittest discover -s tests
 python3 -X warn_default_encoding -B -m unittest discover -s tests
-python3 -B scripts/client.py --help
+scripts/client.sh --help
 git diff --check
 ```
 

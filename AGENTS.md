@@ -7,18 +7,18 @@ repository**. To *use* the skill, read [SKILL.md](SKILL.md) and [STARTER_RELAY.m
 
 - `SKILL.md`: the skill manifest and API reference that the agent loads at run time.
 - `STARTER_RELAY.md`: the spending guard, private job state, recovery, and the Relay envelope.
-- `scripts/client.py`: the only code, a standard-library CLI with `check`, `run` and `resume`.
+- `scripts/client.sh`: the only code, a standard-library CLI with `check`, `run` and `resume`.
 - `tests/`: offline unit tests (`test_client.py`) and documentation checks (`test_examples.py`).
 - `TESTING.md`: the record of test-first changes and the current test count.
 
 ## The shared helper
 
-`scripts/client.py` is shared by every neuraldeep-* repo (images, search, ocr, speechcore,
+`scripts/client.sh` is shared by every neuraldeep-* repo (images, search, ocr, speechcore,
 transcriptions, diarization) and must stay identical across them except for the `SERVICE = "..."` line. Port a
 change to every sibling repo, each through its own PR. Check a port against a sibling checkout:
 
 ```bash
-diff <(grep -v '^SERVICE = ' scripts/client.py) <(grep -v '^SERVICE = ' ../neuraldeep-search/scripts/client.py)
+diff <(grep -v '^SERVICE = ' scripts/client.sh) <(grep -v '^SERVICE = ' ../neuraldeep-search/scripts/client.sh)
 ```
 
 It must print nothing. Treat other repos' checkouts as read-only unless you were asked to work there.
@@ -65,7 +65,7 @@ Work RED-GREEN-REFACTOR: start a feature with a test that describes the observab
 bug fix with a regression test, watch it fail for the intended reason, make the smallest change
 that passes, and refactor only with the suite green. Then run the full offline matrix above.
 
-Inside `scripts/client.py`, implement from lower dependencies upward: constants and parsing,
+Inside `scripts/client.sh`, implement from lower dependencies upward: constants and parsing,
 credentials and approved-origin transport, the fail-closed guard, durable state and artifacts,
 provider jobs and polling, then `execute()` and the CLI. Lower layers must not depend on CLI
 parsing or provider job state.
